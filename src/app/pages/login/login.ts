@@ -19,19 +19,18 @@ export class Login {
   constructor(private libraryService: LibraryService, private router: Router) {}
 
   onLogin() {
-    const user = this.libraryService.login(this.username, this.password);
-
-    if (!user) {
-      this.errorMessage = 'Invalid ID or password. Please try again.';
-      return;
-    }
-
-    this.errorMessage = '';
-
-    if (user.role === 'librarian') {
-      this.router.navigate(['/librarian-dashboard']);
-    } else {
-      this.router.navigate(['/student-profile']);
-    }
+    this.libraryService.login(this.username, this.password).subscribe({
+      next: (user) => {
+        this.errorMessage = '';
+        if (user.role === 'librarian' || user.role === 'admin') {
+          this.router.navigate(['/librarian-dashboard']);
+        } else {
+          this.router.navigate(['/student-profile']);
+        }
+      },
+      error: () => {
+        this.errorMessage = 'Invalid ID/Email or password.';
+      }
+    });
   }
 }

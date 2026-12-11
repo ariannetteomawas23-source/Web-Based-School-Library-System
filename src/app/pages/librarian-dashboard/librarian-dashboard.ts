@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -15,17 +15,25 @@ export class LibrarianDashboard implements OnInit {
   searchText = '';
   allLogs: AttendanceLog[] = [];
 
-  constructor(private libraryService: LibraryService, private router: Router) {}
+  constructor(
+    private libraryService: LibraryService,
+    private router: Router,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit() {
-    this.allLogs = this.libraryService.getLogs();
+    this.libraryService.getLogs().subscribe(logs => {
+      this.allLogs = logs;
+      this.cdr.detectChanges(); // Tells zoneless Angular to update the screen immediately
+    });
   }
 
   get filteredLogs() {
     const query = this.searchText.toLowerCase();
     return this.allLogs.filter(log =>
       log.name.toLowerCase().includes(query) ||
-      log.studentId.toLowerCase().includes(query)
+      log.student_id.toLowerCase().includes(query) ||
+      (log.section || '').toLowerCase().includes(query)
     );
   }
 
@@ -34,6 +42,7 @@ export class LibrarianDashboard implements OnInit {
   }
 
   logout() {
+    this.libraryService.logout();
     this.router.navigate(['/login']);
   }
 }

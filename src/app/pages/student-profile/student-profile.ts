@@ -1,7 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { LibraryService, AttendanceLog } from '../../services/library';
+import { LibraryService, AttendanceLog, UserAccount } from '../../services/library';
 
 @Component({
   selector: 'app-student-profile',
@@ -11,46 +11,45 @@ import { LibraryService, AttendanceLog } from '../../services/library';
   styleUrl: './student-profile.css'
 })
 export class StudentProfile implements OnInit {
-  student = {
-    studentId: '',
-    name: '',
-    course: ''
-  };
-
+  student!: UserAccount;
   attendanceLogs: AttendanceLog[] = [];
   isCheckedIn = false;
 
-  constructor(private libraryService: LibraryService, private router: Router) {}
+  constructor(
+    private libraryService: LibraryService,
+    private router: Router,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit() {
     const currentUser = this.libraryService.getCurrentUser();
-
     if (!currentUser || currentUser.role !== 'student') {
       this.router.navigate(['/login']);
       return;
     }
-
-    this.student = {
-      studentId: currentUser.id,
-      name: currentUser.name,
-      course: currentUser.course
-    };
-
+    this.student = currentUser;
     this.loadMyLogs();
   }
 
   loadMyLogs() {
-    this.attendanceLogs = this.libraryService.getLogsByStudent(this.student.studentId);
-    this.isCheckedIn = this.attendanceLogs.some(log => log.status === 'Inside Library');
+    this.libraryService.getLogs().subscribe(logs => {
+      this.attendanceLogs = logs.filter(log => log.student_id === this.student.id);
+      this.isCheckedIn = this.attendanceLogs.some(log => log.status === 'Inside Library');
+      this.cdr.detectChanges();
+    });
   }
 
   toggleAttendance() {
     if (!this.isCheckedIn) {
-      this.libraryService.timeIn(this.student);
+      this.libraryService.timeIn({
+        student_id: this.student.id,
+        name: this.student.name,
+        course: this.student.course,
+        section: this.student.section || 'N/A'
+      }).subscribe(() => this.loadMyLogs());
     } else {
-      this.libraryService.timeOut(this.student.studentId);
+      this.libraryService.timeOut(this.student.id).subscribe(() => this.loadMyLogs());
     }
-    this.loadMyLogs();
   }
 
   logout() {

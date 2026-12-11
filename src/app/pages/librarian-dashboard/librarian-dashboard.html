@@ -4,12 +4,6 @@
     <button (click)="logout()" style="padding: 8px 16px; background-color: #6c757d; color: white; border: none; border-radius: 5px; cursor: pointer;">Logout</button>
   </div>
 
-  <!-- Keep your existing top-bar and table below -->
-
-
-<div class="container">
-  <h2>Librarian Monitoring Dashboard</h2>
-
   <!-- Summary & Search Bar -->
   <div class="top-bar">
     <div class="badge">
@@ -19,7 +13,7 @@
     <input
       type="text"
       [(ngModel)]="searchText"
-      placeholder="Search by Student Name or ID..."
+      placeholder="Search by Name, ID, or Section..."
     />
   </div>
 
@@ -29,7 +23,7 @@
       <tr>
         <th>Student ID</th>
         <th>Full Name</th>
-        <th>Course</th>
+        <th>Course & Section</th>
         <th>Date</th>
         <th>Time In</th>
         <th>Time Out</th>
@@ -38,12 +32,12 @@
     </thead>
     <tbody>
       <tr *ngFor="let log of filteredLogs">
-        <td>{{ log.studentId }}</td>
+        <td>{{ log.student_id }}</td>
         <td>{{ log.name }}</td>
-        <td>{{ log.course }}</td>
+        <td>{{ log.course }} - {{ log.section }}</td>
         <td>{{ log.date }}</td>
-        <td>{{ log.timeIn }}</td>
-        <td>{{ log.timeOut }}</td>
+        <td>{{ log.time_in }}</td>
+        <td>{{ log.time_out }}</td>
         <td>{{ log.status }}</td>
       </tr>
     </tbody>

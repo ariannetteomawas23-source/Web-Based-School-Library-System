@@ -4,16 +4,11 @@
     <button (click)="logout()" style="background-color: #6c757d;">Logout</button>
   </div>
 
-  <!-- Keep your existing card and table below -->
-
-<div class="container">
-  <h2>School Library - Student Profile</h2>
-
   <!-- Student Info Card -->
-  <div class="card">
-    <p><strong>Student ID:</strong> {{ student.studentId }}</p>
+  <div class="card" *ngIf="student">
+    <p><strong>Student ID:</strong> {{ student.id }}</p>
     <p><strong>Name:</strong> {{ student.name }}</p>
-    <p><strong>Course & Section:</strong> {{ student.course }}</p>
+    <p><strong>Course & Section:</strong> {{ student.course }} - {{ student.section }}</p>
 
     <button (click)="toggleAttendance()" [class.btn-out]="isCheckedIn">
       {{ isCheckedIn ? 'Time Out (Exit Library)' : 'Time In (Enter Library)' }}
@@ -34,8 +29,8 @@
     <tbody>
       <tr *ngFor="let log of attendanceLogs">
         <td>{{ log.date }}</td>
-        <td>{{ log.timeIn }}</td>
-        <td>{{ log.timeOut }}</td>
+        <td>{{ log.time_in }}</td>
+        <td>{{ log.time_out }}</td>
         <td>{{ log.status }}</td>
       </tr>
     </tbody>
