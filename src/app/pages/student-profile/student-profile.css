@@ -1,46 +1,477 @@
-.container {
-  max-width: 700px;
-  margin: 40px auto;
+/* =====================================
+   PAGE BACKGROUND
+===================================== */
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 1px 0;
   font-family: Arial, sans-serif;
-  padding: 0 15px;
+  color: #333333;
 }
 
-.card {
-  background: #f8f9fa;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 20px;
-  margin-bottom: 30px;
+.page-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
+
+
+/* =====================================
+   NAVIGATION HEADER
+===================================== */
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #8B0000;
+  color: white;
+  padding: 18px 5%;
+  border-bottom: 5px solid #F5C400;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-logo {
+  width: 48px;
+  height: 48px;
+  background: #F5C400;
+  color: #8B0000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.brand-text h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.brand-text span {
+  display: block;
+  margin-top: 5px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: #F5E6B3;
+  text-transform: uppercase;
+}
+
+
+/* Student Account in Navigation */
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.student-account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 14px 7px 7px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.account-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #F5C400;
+  color: #8B0000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.account-details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.account-details strong {
+  font-size: 14px;
+  color: white;
+}
+
+.account-details span {
+  font-size: 11px;
+  color: #F5E6B3;
+}
+
+.account-details small {
+  font-size: 11px;
+  color: #ffffff;
+}
+
+
+/* =====================================
+   BUTTONS
+===================================== */
 
 button {
-  margin-top: 10px;
-  padding: 10px 20px;
-  font-size: 15px;
-  color: white;
-  background-color: #28a745;
+  padding: 11px 20px;
+  font-size: 13px;
+  font-weight: 700;
   border: none;
-  border-radius: 5px;
+  border-radius: 6px;
   cursor: pointer;
+  transition: 0.2s ease;
 }
 
-button.btn-out {
-  background-color: #dc3545;
+button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.logout-btn {
+  background: #F5C400;
+  color: #333333;
+  letter-spacing: 0.5px;
+}
+
+.attendance-btn {
+  margin-top: 15px;
+  min-width: 150px;
+  background: #8B0000;
+  color: white;
+}
+
+.attendance-btn.btn-out {
+  background: #555555;
+}
+
+
+/* =====================================
+   MAIN CONTAINER
+===================================== */
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 35px auto;
+  flex: 1;
+}
+
+
+/* =====================================
+   WELCOME BANNER
+===================================== */
+
+.welcome-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 30px 35px;
+  margin-bottom: 25px;
+  border-left: 6px solid #8B0000;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.welcome-label {
+  color: #8B0000;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.welcome-section h1 {
+  color: #333333;
+  font-size: 27px;
+  margin: 0 0 10px;
+}
+
+.welcome-section p {
+  color: #777777;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.welcome-decoration {
+  color: rgba(139, 0, 0, 0.08);
+  font-size: 55px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+
+/* =====================================
+   CARDS
+===================================== */
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.section-label {
+  color: #A52A2A;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.section-heading h2 {
+  color: #8B0000;
+  font-size: 21px;
+  margin: 6px 0;
+}
+
+.history-description {
+  color: #777777;
+  font-size: 13px;
+  margin: 5px 0 0;
+}
+
+
+/* =====================================
+   ATTENDANCE PANEL
+===================================== */
+
+.attendance-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: #fffbea;
+  border: 1px solid #f0df9c;
+  border-radius: 8px;
+  padding: 22px;
+}
+
+.status-label {
+  color: #777777;
+  font-size: 13px;
+  margin: 0 0 8px;
+}
+
+.attendance-content h3 {
+  font-size: 23px;
+  margin: 0 0 7px;
+}
+
+.status-inside {
+  color: #218838;
+}
+
+.status-outside {
+  color: #8B0000;
+}
+
+.attendance-description {
+  color: #777777;
+  font-size: 13px;
+  margin: 0;
+}
+
+
+/* =====================================
+   ATTENDANCE HISTORY TABLE
+===================================== */
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
+  margin-top: 10px;
+  white-space: nowrap;
 }
 
 th, td {
-  border: 1px solid #ddd;
-  padding: 10px;
+  border-bottom: 1px solid #e5e5e5;
+  padding: 14px 16px;
   text-align: left;
+  font-size: 13px;
 }
 
 th {
-  background-color: #004085;
+  background: #8B0000;
   color: white;
+  font-size: 12px;
+  letter-spacing: 0.5px;
 }
 
+tr:nth-child(even) {
+  background: #fffbea;
+}
+
+tbody tr:hover {
+  background: #fff4c2;
+}
+
+.table-status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.table-status.completed {
+  background: #e4f4e8;
+  color: #218838;
+}
+
+.table-status.active {
+  background: #fff0c2;
+  color: #8B0000;
+}
+
+.empty-message {
+  text-align: center;
+  color: #777777;
+  padding: 25px;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+/* =====================================
+   PAGE FOOTER
+   Formal footer displayed at the bottom.
+===================================== */
+
+.dashboard-footer {
+  background: #333333;
+  color: white;
+  text-align: center;
+  padding: 22px 15px;
+  border-top: 4px solid #F5C400;
+  margin-top: auto;
+}
+
+.dashboard-footer p {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  margin: 0 0 8px;
+}
+
+.dashboard-footer span {
+  display: block;
+  color: #cccccc;
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+
+.dashboard-footer small {
+  display: block;
+  color: #aaaaaa;
+  font-size: 10px;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 700px) {
+
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 18px;
+  }
+
+  .nav-right {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand-text h2 {
+    font-size: 17px;
+  }
+
+  .brand-text span {
+    font-size: 9px;
+  }
+
+  .container {
+    width: 92%;
+    margin: 20px auto;
+  }
+
+  .welcome-section {
+    padding: 22px;
+  }
+
+  .welcome-section h1 {
+    font-size: 22px;
+  }
+
+  .welcome-decoration {
+    display: none;
+  }
+
+  .attendance-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .attendance-btn {
+    width: 100%;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .student-account {
+    padding-right: 8px;
+  }
+
+  .account-details strong {
+    font-size: 12px;
+  }
+
+  .account-details span,
+  .account-details small {
+    font-size: 10px;
+  }
+
+  .logout-btn {
+    padding: 10px 13px;
+  }
+}

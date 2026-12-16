@@ -1,38 +1,180 @@
-<div class="container">
-  <div style="display: flex; justify-content: space-between; align-items: center;">
-    <h2>School Library - Student Profile</h2>
-    <button (click)="logout()" style="background-color: #6c757d;">Logout</button>
-  </div>
 
-  <!-- Student Info Card -->
-  <div class="card" *ngIf="student">
-    <p><strong>Student ID:</strong> {{ student.id }}</p>
-    <p><strong>Name:</strong> {{ student.name }}</p>
-    <p><strong>Course & Section:</strong> {{ student.course }} - {{ student.section }}</p>
+<div class="page-container">
 
-    <button (click)="toggleAttendance()" [class.btn-out]="isCheckedIn">
-      {{ isCheckedIn ? 'Time Out (Exit Library)' : 'Time In (Enter Library)' }}
-    </button>
-  </div>
+  <!-- Navigation Header -->
+  <header class="dashboard-header">
 
-  <!-- Attendance History Table -->
-  <h3>My Attendance Logs</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Date</th>
-        <th>Time In</th>
-        <th>Time Out</th>
-        <th>Status</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let log of attendanceLogs">
-        <td>{{ log.date }}</td>
-        <td>{{ log.time_in }}</td>
-        <td>{{ log.time_out }}</td>
-        <td>{{ log.status }}</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+    <div class="brand">
+      <div class="brand-logo">LIB</div>
+
+      <div class="brand-text">
+        <h2>School Library</h2>
+        <span>Library Attendance System</span>
+      </div>
+    </div>
+
+    <!-- Student Account -->
+    <div class="nav-right" *ngIf="student">
+
+      <div class="student-account">
+        <div class="account-avatar">
+          {{ student.name.charAt(0) }}
+        </div>
+
+        <div class="account-details">
+          <strong>{{ student.name }}</strong>
+          <span>{{ student.id }}</span>
+          <small>{{ student.course }} - {{ student.section }}</small>
+        </div>
+      </div>
+
+      <button class="logout-btn" (click)="logout()">
+        Logout
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <main class="container" *ngIf="student">
+
+    <!-- Welcome Banner -->
+    <section class="welcome-section">
+      <div>
+        <p class="welcome-label">STUDENT PORTAL</p>
+
+        <h1>Welcome, {{ student.name }}!</h1>
+
+        <p>
+          Manage your library visits and monitor your attendance records.
+        </p>
+      </div>
+
+      <div class="welcome-decoration">LIBRARY</div>
+    </section>
+
+
+    <!-- Attendance Panel -->
+    <section class="card attendance-card">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-label">LIBRARY VISIT</span>
+          <h2>Attendance</h2>
+        </div>
+      </div>
+
+      <div class="attendance-content">
+
+        <div>
+          <p class="status-label">Your Current Status</p>
+
+          <h3
+            [class.status-inside]="isCheckedIn"
+            [class.status-outside]="!isCheckedIn">
+
+            {{ isCheckedIn ? 'Inside Library' : 'Outside Library' }}
+
+          </h3>
+
+          <p class="attendance-description">
+            {{ isCheckedIn
+              ? 'Your library visit is currently active.'
+              : 'You are currently not checked in.' }}
+          </p>
+        </div>
+
+        <button
+          class="attendance-btn"
+          [class.btn-out]="isCheckedIn"
+          (click)="toggleAttendance()">
+
+          {{ isCheckedIn ? 'TIME OUT' : 'TIME IN' }}
+
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- Attendance History -->
+    <section class="card history-card">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-label">RECORDS</span>
+          <h2>My Attendance History</h2>
+
+          <p class="history-description">
+            Your previous library visits and attendance records.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-container">
+
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Time In</th>
+              <th>Time Out</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let log of attendanceLogs">
+              <td>{{ log.date }}</td>
+              <td>{{ log.time_in }}</td>
+              <td>{{ log.time_out || '—' }}</td>
+
+              <td>
+                <span
+                  class="table-status"
+                  [class.completed]="log.status === 'Completed'"
+                  [class.active]="log.status === 'Inside Library'">
+
+                  {{ log.status }}
+
+                </span>
+              </td>
+            </tr>
+
+            <tr *ngIf="attendanceLogs.length === 0">
+              <td colspan="4" class="empty-message">
+                No attendance records available yet.
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+   <!-- =====================================
+       PAGE FOOTER
+       Displays the system name and copyright.
+  ====================================== -->
+
+  <footer class="dashboard-footer">
+
+    <p>SCHOOL LIBRARY ATTENDANCE MANAGEMENT SYSTEM</p>
+
+    <span>
+      © 2026 School Library. All Rights Reserved.
+    </span>
+
+    <small>
+      Student Portal | For authorized students and personnel only.
+    </small>
+
+  </footer>

@@ -1,0 +1,189 @@
+
+<div class="page-container">
+
+  <header class="dashboard-header">
+
+    <div class="brand">
+      <div class="brand-logo">SL</div>
+
+      <div class="brand-text">
+        <h2>SCHOOL LIBRARY</h2>
+        <span>ATTENDANCE MANAGEMENT SYSTEM</span>
+      </div>
+    </div>
+
+    <div class="nav-right">
+
+      <div class="staff-account">
+        <div class="account-avatar">A</div>
+
+        <div class="account-details">
+          <strong>Administrator</strong>
+          <span>Attendance Monitoring</span>
+        </div>
+      </div>
+
+      <button class="back-btn" (click)="goToDashboard()">
+        Admin Dashboard
+      </button>
+
+      <button class="logout-btn" (click)="logout()">
+        Logout
+      </button>
+
+    </div>
+
+  </header>
+
+  <main class="container">
+
+    <section class="welcome-section">
+      <div>
+        <p class="welcome-label">ADMINISTRATION PORTAL</p>
+
+        <h1>Attendance Monitoring</h1>
+
+        <p>
+          Monitor and review student library attendance records
+          across the institution.
+        </p>
+      </div>
+
+      <div class="welcome-decoration">RECORDS</div>
+    </section>
+
+    <section class="summary-section">
+
+      <div class="summary-card">
+        <div class="summary-icon">●</div>
+
+        <div>
+          <span class="summary-label">CURRENTLY INSIDE</span>
+          <h2>{{ activeCount }}</h2>
+          <p>Active visits on this page</p>
+        </div>
+      </div>
+
+      <div class="search-card">
+        <label for="studentSearch">
+          Search Attendance Records
+        </label>
+
+        <input
+          id="studentSearch"
+          type="text"
+          [(ngModel)]="searchText"
+          placeholder="Search by student name, ID, or section..."
+        />
+      </div>
+
+    </section>
+
+    <section class="card history-card">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-label">STUDENT RECORDS</span>
+          <h2>Library Attendance Logs</h2>
+
+          <p class="history-description">
+            View and monitor recorded student library visits.
+          </p>
+        </div>
+
+        <span class="record-count">
+          {{ totalRecords }} Total Records
+        </span>
+      </div>
+
+      <div class="table-container">
+
+        <table>
+          <thead>
+            <tr>
+              <th>Student ID</th>
+              <th>Full Name</th>
+              <th>Course & Section</th>
+              <th>Date</th>
+              <th>Time In</th>
+              <th>Time Out</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let log of filteredLogs">
+              <td>{{ log.student_id }}</td>
+
+              <td class="student-name">
+                {{ log.name }}
+              </td>
+
+              <td>{{ log.course }} - {{ log.section }}</td>
+
+              <td>{{ log.date }}</td>
+
+              <td>{{ log.time_in }}</td>
+
+              <td>{{ log.time_out || '—' }}</td>
+
+              <td>
+                <span
+                  class="table-status"
+                  [class.completed]="log.status === 'Completed'"
+                  [class.active]="log.status === 'Inside Library'">
+                  {{ log.status }}
+                </span>
+              </td>
+            </tr>
+
+            <tr *ngIf="filteredLogs.length === 0">
+              <td colspan="7" class="empty-message">
+                No attendance records found on this page.
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+
+      </div>
+
+      <div class="pagination-container">
+
+        <p>Page {{ currentPage }} of {{ lastPage }}</p>
+
+        <div class="pagination-buttons">
+
+          <button
+            class="page-btn"
+            (click)="previousPage()"
+            [disabled]="currentPage === 1">
+            Previous
+          </button>
+
+          <span class="page-number">
+            {{ currentPage }}
+          </span>
+
+          <button
+            class="page-btn"
+            (click)="nextPage()"
+            [disabled]="currentPage === lastPage">
+            Next
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="dashboard-footer">
+    <p>School Library Attendance System</p>
+    <span>Administration Portal</span>
+  </footer>
+
+</div>

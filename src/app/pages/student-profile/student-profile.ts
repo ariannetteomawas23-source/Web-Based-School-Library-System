@@ -1,12 +1,18 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import {
+  Component,
+  OnInit,
+  ChangeDetectorRef,
+  Inject,
+  PLATFORM_ID
+} from '@angular/core';
+
+import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 import { LibraryService, AttendanceLog, UserAccount } from '../../services/library';
 
 @Component({
   selector: 'app-student-profile',
-  standalone: true,
-  imports: [CommonModule],
+  standalone: false,
   templateUrl: './student-profile.html',
   styleUrl: './student-profile.css'
 })
@@ -18,23 +24,37 @@ export class StudentProfile implements OnInit {
   constructor(
     private libraryService: LibraryService,
     private router: Router,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    @Inject(PLATFORM_ID) private platformId: Object
   ) {}
 
   ngOnInit() {
+    // Only access localStorage in the browser
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
     const currentUser = this.libraryService.getCurrentUser();
+
     if (!currentUser || currentUser.role !== 'student') {
       this.router.navigate(['/login']);
       return;
     }
+
     this.student = currentUser;
     this.loadMyLogs();
   }
 
   loadMyLogs() {
     this.libraryService.getLogs().subscribe(logs => {
-      this.attendanceLogs = logs.filter(log => log.student_id === this.student.id);
-      this.isCheckedIn = this.attendanceLogs.some(log => log.status === 'Inside Library');
+      this.attendanceLogs = logs.filter(
+        log => log.student_id === this.student.id
+      );
+
+      this.isCheckedIn = this.attendanceLogs.some(
+        log => log.status === 'Inside Library'
+      );
+
       this.cdr.detectChanges();
     });
   }
@@ -46,14 +66,31 @@ export class StudentProfile implements OnInit {
         name: this.student.name,
         course: this.student.course,
         section: this.student.section || 'N/A'
-      }).subscribe(() => this.loadMyLogs());
+      }).subscribe({
+        next: () => this.loadMyLogs(),
+        error: error => {
+          console.error('Time In failed:', error);
+          alert(error.error?.message || 'Unable to time in.');
+        }
+      });
     } else {
-      this.libraryService.timeOut(this.student.id).subscribe(() => this.loadMyLogs());
+      this.libraryService.timeOut(this.student.id).subscribe({
+        next: () => this.loadMyLogs(),
+        error: error => {
+          console.error('Time Out failed:', error);
+          alert(error.error?.message || 'Unable to time out.');
+        }
+      });
     }
   }
 
   logout() {
-    this.libraryService.logout();
-    this.router.navigate(['/login']);
+    this.libraryService.logout().subscribe({
+      next: () => this.router.navigate(['/login']),
+      error: () => {
+        this.libraryService.clearLocalUser();
+        this.router.navigate(['/login']);
+      }
+    });
   }
 }

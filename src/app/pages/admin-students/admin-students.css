@@ -1,0 +1,346 @@
+
+.students-container {
+  min-height: 100vh;
+  padding: 35px;
+  background: #f4f5f7;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.page-header h1 {
+  margin: 0;
+  color: #8B0000;
+  font-size: 28px;
+}
+
+.page-header p {
+  color: #777;
+  margin-top: 8px;
+}
+
+button {
+  border: none;
+  border-radius: 6px;
+  padding: 10px 18px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.back-button {
+  background: #8B0000;
+  color: white;
+}
+
+.back-button:hover {
+  background: #650000;
+}
+
+.summary-card {
+  background: white;
+  border-left: 5px solid #F5C400;
+  border-radius: 8px;
+  padding: 20px 25px;
+  margin-bottom: 25px;
+  max-width: 250px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.summary-card h3 {
+  margin: 0 0 10px;
+  color: #666;
+  font-size: 15px;
+}
+
+.summary-card p {
+  margin: 0;
+  font-size: 30px;
+  font-weight: bold;
+  color: #8B0000;
+}
+
+.students-card {
+  background: white;
+  border-radius: 8px;
+  padding: 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.table-header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.refresh-button {
+  background: #F5C400;
+  color: #333;
+}
+
+.refresh-button:hover {
+  background: #dfb000;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #8B0000;
+  color: white;
+}
+
+th, td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+tbody tr:hover {
+  background: #fffbea;
+}
+
+.message,
+.empty-message {
+  text-align: center;
+  padding: 25px;
+  color: #777;
+}
+
+.error-message {
+  background: #ffe5e5;
+  color: #a00000;
+  padding: 12px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+
+.pagination {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.pagination button {
+  background: #8B0000;
+  color: white;
+}
+
+.pagination button:hover:not(:disabled) {
+  background: #650000;
+}
+
+/* YEAR LEVEL AND SECTION FILTERS */
+
+.student-filters {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 200px;
+}
+
+.filter-group label {
+  font-weight: 600;
+  color: #334155;
+  font-size: 14px;
+}
+
+.filter-group select {
+  padding: 11px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #fffbea;
+  color: #650000;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.filter-group select:hover {
+  border-color: #F5C400;
+}
+
+.filter-group select:focus {
+  border-color: #8B0000;
+  box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.12);
+}
+
+.filter-group select:disabled {
+  background-color: #f1f5f9;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.filter-group small {
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* EDIT BUTTON */
+
+.edit-button {
+  background: #F5C400;
+  color: #333;
+  padding: 8px 16px;
+}
+
+.edit-button:hover {
+  background: #dfb000;
+}
+
+/* EDIT STUDENT MODAL */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal-card {
+  background: white;
+  width: 100%;
+  max-width: 480px;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+}
+
+.modal-card h2 {
+  color: #8B0000;
+  margin: 0 0 10px;
+  font-size: 22px;
+}
+
+.student-id-display {
+  color: #777;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: 14px;
+  color: #444;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #8B0000;
+  box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.1);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.cancel-button {
+  background: #e5e5e5;
+  color: #333;
+}
+
+.cancel-button:hover {
+  background: #d4d4d4;
+}
+
+.save-button {
+  background: #8B0000;
+  color: white;
+}
+
+.save-button:hover:not(:disabled) {
+  background: #650000;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+  .students-container {
+    padding: 18px;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .students-card {
+    padding: 15px;
+  }
+
+  .pagination {
+    justify-content: center;
+  }
+
+  .modal-card {
+    padding: 22px;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+  }
+
+  .modal-actions button {
+    width: 100%;
+  }
+}

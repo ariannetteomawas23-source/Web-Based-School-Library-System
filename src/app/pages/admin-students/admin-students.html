@@ -1,0 +1,229 @@
+
+<div class="students-container">
+
+  <div class="page-header">
+    <div>
+      <h1>Manage Students</h1>
+      <p>View and manage registered student accounts.</p>
+    </div>
+
+    <button class="back-button" (click)="goBack()">
+      Back to Dashboard
+    </button>
+  </div>
+
+  <div class="summary-card">
+    <div>
+      <h3>Total Students</h3>
+      <p>{{ totalStudents }}</p>
+    </div>
+  </div>
+
+  <div class="students-card">
+
+    <div class="table-header">
+      <h2>Student Records</h2>
+      <button class="refresh-button" (click)="loadStudents(currentPage)">
+        Refresh
+      </button>
+    </div>
+
+    <div class="student-filters">
+
+      <div class="filter-group">
+        <label for="yearLevel">Year Level</label>
+
+        <select
+          id="yearLevel"
+          [(ngModel)]="selectedYearLevel"
+          (change)="onYearLevelChange()">
+
+          <option value="">All Year Levels</option>
+
+          <option *ngFor="let year of yearLevels" [value]="year.id">
+            {{ year.year_name }}
+          </option>
+
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="section">Section</label>
+
+        <select
+          id="section"
+          [(ngModel)]="selectedSection"
+          (change)="onSectionChange()">
+
+          <option value="">All Sections</option>
+
+          <option
+            *ngFor="let section of selectedYearSections"
+            [value]="section.section_name">
+            {{ section.section_name }}
+          </option>
+
+        </select>
+
+        <small *ngIf="!selectedYearLevel">
+          Select a year level to view its sections.
+        </small>
+
+        <small *ngIf="selectedYearLevel && selectedYearSections.length === 0">
+          No sections available for this year level.
+        </small>
+      </div>
+
+    </div>
+
+    <div *ngIf="loading && students.length === 0" class="message">
+      Loading student records...
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <div
+      class="table-wrapper"
+      *ngIf="!errorMessage && (students.length > 0 || !loading)">
+
+      <table>
+        <thead>
+          <tr>
+            <th>Student ID</th>
+            <th>Name</th>
+            <th>Course</th>
+            <th>Year Level</th>
+            <th>Section</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let student of students">
+            <td>{{ student.student_id }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.course }}</td>
+            <td>{{ student.year_level }}</td>
+            <td>{{ student.section }}</td>
+            <td>
+              <button
+                class="edit-button"
+                (click)="openEditStudent(student)">
+                Edit
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="students.length === 0 && !loading">
+            <td colspan="6" class="empty-message">
+              No student records found.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+    <div class="pagination">
+      <button
+        (click)="previousPage()"
+        [disabled]="currentPage <= 1 || loading">
+        Previous
+      </button>
+
+      <span>Page {{ currentPage }} of {{ lastPage }}</span>
+
+      <button
+        (click)="nextPage()"
+        [disabled]="currentPage >= lastPage || loading">
+        Next
+      </button>
+    </div>
+
+  </div>
+
+  <!-- EDIT STUDENT MODAL -->
+  <div class="modal-overlay" *ngIf="editingStudent">
+
+    <div class="modal-card">
+
+      <h2>Edit Student Information</h2>
+
+      <p class="student-id-display">
+        Student ID: {{ editingStudent.student_id }}
+      </p>
+
+      <div class="form-group">
+        <label for="editName">Full Name</label>
+        <input
+          id="editName"
+          type="text"
+          [(ngModel)]="editName">
+      </div>
+
+      <div class="form-group">
+        <label for="editCourse">Course</label>
+        <input
+          id="editCourse"
+          type="text"
+          [(ngModel)]="editCourse">
+      </div>
+
+      <div class="form-group">
+        <label for="editYearLevel">Year Level</label>
+
+        <select
+          id="editYearLevel"
+          [(ngModel)]="editYearLevel"
+          (change)="onEditYearLevelChange()">
+
+          <option value="">Select Year Level</option>
+
+          <option *ngFor="let year of yearLevels" [value]="year.id">
+            {{ year.year_name }}
+          </option>
+
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="editSection">Section</label>
+
+        <select
+          id="editSection"
+          [(ngModel)]="editSectionId">
+
+          <option [ngValue]="null">Select Section</option>
+
+          <option
+            *ngFor="let section of editYearSections"
+            [ngValue]="section.id">
+            {{ section.section_name }}
+          </option>
+
+        </select>
+      </div>
+
+      <div class="modal-actions">
+        <button
+          class="cancel-button"
+          (click)="closeEditStudent()"
+          [disabled]="editLoading">
+          Cancel
+        </button>
+
+        <button
+          class="save-button"
+          (click)="saveStudentChanges()"
+          [disabled]="editLoading">
+          {{ editLoading ? 'Saving...' : 'Save Changes' }}
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

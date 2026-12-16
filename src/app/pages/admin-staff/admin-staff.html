@@ -1,0 +1,173 @@
+
+<div class="students-container">
+
+  <div class="page-header">
+    <div>
+      <h1>Manage Staff</h1>
+      <p>View and manage librarian accounts.</p>
+    </div>
+
+    <button class="back-button" (click)="goBack()">
+      Back to Dashboard
+    </button>
+  </div>
+
+  <div class="summary-card">
+    <div>
+      <h3>Total Librarians</h3>
+      <p>{{ staffList.length }}</p>
+    </div>
+  </div>
+
+  <div class="students-card">
+
+    <div class="table-header">
+      <h2>Staff Accounts</h2>
+
+      <div class="header-actions">
+        <button
+          class="refresh-button"
+          (click)="loadStaff()"
+          [disabled]="loading">
+          Refresh
+        </button>
+
+        <button
+          class="add-button"
+          (click)="openAddForm()">
+          + Add Librarian
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="successMessage" class="success-message">
+      {{ successMessage }}
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <!-- ADD / EDIT FORM -->
+    <div *ngIf="showForm" class="staff-form">
+
+      <h2>{{ isEditing ? 'Edit Librarian' : 'Add Librarian' }}</h2>
+
+      <div class="form-group">
+        <label for="staffName">Full Name</label>
+        <input
+          id="staffName"
+          type="text"
+          [(ngModel)]="staffForm.name"
+          placeholder="Enter full name">
+      </div>
+
+      <div class="form-group">
+        <label for="staffEmail">Email Address</label>
+        <input
+          id="staffEmail"
+          type="email"
+          [(ngModel)]="staffForm.email"
+          placeholder="Enter email address">
+      </div>
+
+      <div class="form-group">
+        <label for="staffPassword">
+          {{ isEditing ? 'New Password (optional)' : 'Password' }}
+        </label>
+
+        <input
+          id="staffPassword"
+          type="password"
+          [(ngModel)]="staffForm.password"
+          [placeholder]="isEditing ? 'Leave blank to keep current password' : 'Enter password (at least 8 characters)'">
+      </div>
+
+      <div class="form-actions">
+        <button
+          class="save-button"
+          (click)="saveStaff()"
+          [disabled]="saving">
+          {{ saving ? 'Saving...' : (isEditing ? 'Save Changes' : 'Add Librarian') }}
+        </button>
+
+        <button
+          class="cancel-button"
+          (click)="cancelForm()"
+          [disabled]="saving">
+          Cancel
+        </button>
+      </div>
+
+    </div>
+
+    <!-- LOADING -->
+    <div *ngIf="loading && staffList.length === 0" class="message">
+      Loading staff accounts...
+    </div>
+
+    <!-- STAFF TABLE -->
+    <div class="table-wrapper" *ngIf="!loading || staffList.length > 0">
+
+      <table>
+        <thead>
+          <tr>
+            <th>Full Name</th>
+            <th>Email Address</th>
+            <th>Role</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let staff of staffList">
+
+            <td>{{ staff.name }}</td>
+
+            <td>{{ staff.email }}</td>
+
+            <td>
+              <span class="role-label">
+                {{ staff.role }}
+              </span>
+            </td>
+
+            <td>
+              <div class="action-buttons" *ngIf="staff.role === 'librarian'">
+
+                <button
+                  class="edit-button"
+                  (click)="editStaff(staff)">
+                  Edit
+                </button>
+
+                <button
+                  class="delete-button"
+                  (click)="deleteStaff(staff)">
+                  Delete
+                </button>
+
+              </div>
+
+              <span *ngIf="staff.role === 'admin'" class="protected-label">
+                Protected
+              </span>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="staffList.length === 0 && !loading">
+            <td colspan="4" class="empty-message">
+              No staff accounts found.
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

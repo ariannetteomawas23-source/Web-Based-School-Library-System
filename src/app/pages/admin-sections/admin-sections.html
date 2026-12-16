@@ -1,0 +1,175 @@
+
+<div class="sections-container">
+
+  <header class="page-header">
+    <div>
+      <h1>Manage Sections</h1>
+      <p>Manage student sections and their corresponding year levels.</p>
+    </div>
+
+    <button class="back-button" (click)="goBack()">
+      Back to Dashboard
+    </button>
+  </header>
+
+  <div class="messages">
+    <p class="success-message" *ngIf="successMessage">
+      {{ successMessage }}
+    </p>
+
+    <p class="error-message" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </p>
+  </div>
+
+  <section class="summary-card">
+    <div>
+      <span>Total Sections</span>
+      <h2>{{ sections.length }}</h2>
+    </div>
+
+    <div>
+      <span>Active Sections</span>
+      <h2>{{ getActiveCount() }}</h2>
+    </div>
+
+    <div>
+      <span>Inactive Sections</span>
+      <h2>{{ sections.length - getActiveCount() }}</h2>
+    </div>
+  </section>
+
+  <section class="content-card">
+
+    <div class="content-header">
+      <div>
+        <h2>Section List</h2>
+        <p>View and manage all registered sections.</p>
+      </div>
+
+      <button class="add-button" (click)="openAddForm()">
+        + Add Section
+      </button>
+    </div>
+
+    <div *ngIf="loading" class="loading">
+      Loading sections...
+    </div>
+
+    <div class="table-wrapper" *ngIf="!loading">
+      <table>
+        <thead>
+          <tr>
+            <th>Section ID</th>
+            <th>Section Name</th>
+            <th>Year Level</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let section of sections">
+            <td>{{ section.id }}</td>
+            <td>{{ section.section_name }}</td>
+            <td>{{ section.year_name }}</td>
+
+            <td>
+              <span
+                class="status"
+                [class.active]="section.status === 'active'"
+                [class.inactive]="section.status === 'inactive'">
+                {{ section.status }}
+              </span>
+            </td>
+
+            <td class="actions">
+              <button
+                class="edit-button"
+                (click)="openEditForm(section)">
+                Edit
+              </button>
+
+              <button
+                class="toggle-button"
+                (click)="toggleStatus(section)">
+                {{ section.status === 'active' ? 'Deactivate' : 'Activate' }}
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="sections.length === 0">
+            <td colspan="5" class="empty-message">
+              No sections found.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </section>
+
+  <div class="form-overlay" *ngIf="showForm">
+    <div class="form-card">
+
+      <h2>
+        {{ editingSectionId ? 'Edit Section' : 'Add New Section' }}
+      </h2>
+
+      <form (ngSubmit)="saveSection()">
+
+        <label>Section Name</label>
+        <input
+          type="text"
+          name="section_name"
+          [(ngModel)]="sectionForm.section_name"
+          placeholder="Example: 3B"
+          required>
+
+        <label>Year Level</label>
+        <select
+          name="year_level_id"
+          [(ngModel)]="sectionForm.year_level_id"
+          [disabled]="editingSectionId !== null"
+          required>
+          <option [ngValue]="0" disabled>Select Year Level</option>
+
+          <option
+            *ngFor="let year of yearLevels"
+            [ngValue]="year.id">
+            {{ year.year_name }}
+          </option>
+        </select>
+
+        <div *ngIf="editingSectionId !== null">
+          <label>Section Status</label>
+          <select
+            name="status"
+            [(ngModel)]="sectionForm.status">
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button
+            type="button"
+            class="cancel-button"
+            (click)="closeForm()">
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="save-button"
+            [disabled]="saving">
+            {{ saving ? 'Saving...' : 'Save Section' }}
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>

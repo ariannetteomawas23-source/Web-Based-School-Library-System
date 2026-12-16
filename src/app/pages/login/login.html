@@ -1,20 +1,186 @@
+
 <div class="login-container">
-  <div class="login-card">
-    <h2>School Library System</h2>
-    <p class="subtitle">Sign in to track library attendance</p>
 
-    <div class="form-group">
-      <label>Student ID or Username</label>
-      <input type="text" [(ngModel)]="username" placeholder="e.g. 2026-00123 or admin" />
-    </div>
+  <div class="login-wrapper">
 
-    <div class="form-group">
-      <label>Password</label>
-      <input type="password" [(ngModel)]="password" placeholder="Enter password" />
-    </div>
+    <!-- SYSTEM HEADER -->
+    <header class="system-header">
+      <div class="school-emblem">
+        <span>SL</span>
+      </div>
 
-    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+      <div class="system-heading">
+        <h1> SCHOOL LIBRARY </h1>
+        <p>LIBRARY ATTENDANCE MANAGEMENT SYSTEM</p>
+      </div>
+    </header>
 
-    <button (click)="onLogin()">Login</button>
+    <!-- LOGIN CARD -->
+    <main class="login-card">
+
+      <!-- LOGIN FORM -->
+      <div *ngIf="!showRegistration">
+
+        <div class="form-heading">
+          <h2>Account Login</h2>
+          <p>Sign in using your registered account credentials.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="username">Student ID or Staff Email</label>
+          <input
+            id="username"
+            type="text"
+            [(ngModel)]="username"
+            placeholder="Enter your Student ID or email"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            [(ngModel)]="password"
+            placeholder="Enter your password"
+          />
+        </div>
+
+        <p class="error" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </p>
+
+        <button class="primary-button" (click)="onLogin()">
+          Sign In
+        </button>
+
+        <div class="form-footer">
+          <p>New student?</p>
+          <span class="register-link" (click)="openRegistration()">
+            Create a student account
+          </span>
+        </div>
+
+      </div>
+
+      <!-- STUDENT REGISTRATION FORM -->
+      <div *ngIf="showRegistration">
+
+        <div class="form-heading">
+          <h2>Student Registration</h2>
+          <p>Register an account to access library services.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="studentId">Student ID</label>
+          <input
+            id="studentId"
+            type="text"
+            [(ngModel)]="registrationForm.student_id"
+            placeholder="Enter your Student ID"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input
+            id="fullName"
+            type="text"
+            [(ngModel)]="registrationForm.name"
+            placeholder="Enter your full name"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="course">Course</label>
+          <input
+            id="course"
+            type="text"
+            [(ngModel)]="registrationForm.course"
+            placeholder="e.g. BSIT"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="yearLevel">Year Level</label>
+          <select
+            id="yearLevel"
+            [(ngModel)]="registrationForm.year_level_id"
+            (ngModelChange)="onYearLevelChange()"
+          >
+            <option value="">Select Year Level</option>
+            <option *ngFor="let year of yearLevels" [value]="year.id">
+              {{ year.year_name }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="section">Section</label>
+          <select
+            id="section"
+            [(ngModel)]="registrationForm.section_id"
+            [disabled]="!registrationForm.year_level_id"
+          >
+            <option value="">Select Section</option>
+            <option *ngFor="let section of availableSections" [value]="section.id">
+              {{ section.section_name }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <input
+            id="regPassword"
+            type="password"
+            [(ngModel)]="registrationForm.password"
+            placeholder="At least 8 characters"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input
+            id="confirmPassword"
+            type="password"
+            [(ngModel)]="registrationForm.confirmPassword"
+            placeholder="Re-enter your password"
+          />
+        </div>
+
+        <p class="error" *ngIf="registrationError">
+          {{ registrationError }}
+        </p>
+
+        <p class="success" *ngIf="registrationSuccess">
+          {{ registrationSuccess }}
+        </p>
+
+        <button
+          class="primary-button"
+          (click)="registerStudent()"
+          [disabled]="registrationLoading"
+        >
+          {{ registrationLoading ? 'Creating Account...' : 'Register Account' }}
+        </button>
+
+        <div class="form-footer">
+          <span class="register-link" (click)="backToLogin()">
+            Back to Login
+          </span>
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="system-footer">
+      <p>School Library Attendance Management System</p>
+      <span>Authorized access for registered students and personnel.</span>
+    </footer>
+
   </div>
+
 </div>

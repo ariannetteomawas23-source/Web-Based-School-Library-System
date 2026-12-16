@@ -1,0 +1,104 @@
+
+<div class="admin-container">
+
+  <header class="admin-header">
+    <div class="header-left">
+      <div class="logo">SL</div>
+      <div>
+        <h2>School Library</h2>
+        <p>Administration Panel</p>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="admin-info">
+        <strong>{{ admin.name }}</strong>
+        <span>Administrator</span>
+      </div>
+
+      <button class="logout-btn" (click)="logout()">
+        Logout
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="welcome-section">
+      <p class="welcome-label">ADMINISTRATION</p>
+      <h1>Welcome, {{ admin.name }}!</h1>
+      <p>
+        Manage library accounts and monitor attendance
+        activities through the administration panel.
+      </p>
+    </section>
+
+    <section class="dashboard-section">
+      <h2>System Management</h2>
+      <p class="section-description">
+        Select a section to manage or monitor library operations.
+      </p>
+
+      <div class="dashboard-cards">
+
+        <article class="dashboard-card">
+          <div class="card-label">01</div>
+          <h3>Student Management</h3>
+          <p>
+            View and manage student accounts and information.
+          </p>
+          <button type="button" routerLink="/admin-students">
+            Manage Students
+          </button>
+        </article>
+
+        <article class="dashboard-card">
+          <div class="card-label">02</div>
+          <h3>Staff Management</h3>
+          <p>
+            Manage librarian and administrative accounts.
+          </p>
+          <button type="button" routerLink="/admin-staff">
+            Manage Staff
+          </button>
+        </article>
+
+        <article class="dashboard-card">
+          <div class="card-label">03</div>
+          <h3>Attendance Monitoring</h3>
+          <p>
+            Review and monitor student library attendance records.
+          </p>
+          <button type="button" routerLink="/admin-attendance">
+            View Attendance
+          </button>
+        </article>
+
+        <article class="dashboard-card">
+          <div class="card-label">04</div>
+          <h3>Section Management</h3>
+          <p>
+            Add, edit, and manage student sections and their year levels.
+          </p>
+          <button type="button" routerLink="/admin-sections">
+            Manage Sections
+          </button>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================
+       PAGE FOOTER
+       Displays the system name and copyright.
+  ====================================== -->
+  <footer class="dashboard-footer">
+    <p>SCHOOL LIBRARY ATTENDANCE MANAGEMENT SYSTEM</p>
+    <span>© 2026 School Library. All Rights Reserved.</span>
+    <small>Administrator Portal | For authorized students and personnel only.</small>
+  </footer>
+
+</div>
+
+
+

@@ -1,0 +1,249 @@
+
+/* MAIN CONTAINER */
+.admin-container {
+  min-height: 100vh;
+  background: #f5f6f8;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+/* HEADER */
+.admin-header {
+  background: #ffffff;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid #F5C400;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.header-left,
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  background: #8B0000;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.header-left h2 {
+  margin: 0;
+  color: #8B0000;
+  font-size: 20px;
+}
+
+.header-left p {
+  margin: 4px 0 0;
+  color: #777;
+  font-size: 12px;
+}
+
+.admin-info {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  gap: 4px;
+}
+
+.admin-info strong {
+  font-size: 14px;
+}
+
+.admin-info span {
+  font-size: 12px;
+  color: #8B0000;
+}
+
+.logout-btn {
+  background: #8B0000;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.logout-btn:hover {
+  background: #650000;
+}
+
+/* WELCOME SECTION */
+.welcome-section {
+  margin: 35px 6%;
+  padding: 35px;
+  background: linear-gradient(120deg, #8B0000, #5e0000);
+  color: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.welcome-label {
+  color: #F5C400;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.welcome-section h1 {
+  font-size: 30px;
+  margin: 12px 0;
+}
+
+.welcome-section p:last-child {
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 650px;
+  color: #f1eaea;
+}
+
+/* DASHBOARD SECTION */
+.dashboard-section {
+  margin: 40px 6%;
+}
+
+.dashboard-section h2 {
+  color: #333;
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.section-description {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+/* DASHBOARD CARDS */
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.dashboard-card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 10px;
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.08);
+}
+
+.card-icon {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.dashboard-card h3 {
+  color: #8B0000;
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.dashboard-card p {
+  color: #777;
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 42px;
+}
+
+.dashboard-card button {
+  margin-top: 15px;
+  background: #8B0000;
+  color: white;
+  border: none;
+  padding: 11px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.dashboard-card button:hover {
+  background: #650000;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  .admin-header {
+    padding: 15px 4%;
+  }
+
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-section,
+  .dashboard-section {
+    margin-left: 4%;
+    margin-right: 4%;
+  }
+
+  .welcome-section {
+    padding: 25px;
+  }
+
+  .welcome-section h1 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-header {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* FOOTER */
+.dashboard-footer {
+  background: #333333;
+  color: white;
+  text-align: center;
+  padding: 22px 15px;
+  border-top: 4px solid #F5C400;
+  margin-top: 40px;
+}
+
+.dashboard-footer p {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  margin: 0 0 8px;
+}
+
+.dashboard-footer span {
+  display: block;
+  color: #cccccc;
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+
+.dashboard-footer small {
+  display: block;
+  color: #aaaaaa;
+  font-size: 10px;
+}

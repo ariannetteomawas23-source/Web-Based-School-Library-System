@@ -1,45 +1,217 @@
-<div class="container">
-  <div style="display: flex; justify-content: space-between; align-items: center;">
-    <h2>Librarian Monitoring Dashboard</h2>
-    <button (click)="logout()" style="padding: 8px 16px; background-color: #6c757d; color: white; border: none; border-radius: 5px; cursor: pointer;">Logout</button>
-  </div>
 
-  <!-- Summary & Search Bar -->
-  <div class="top-bar">
-    <div class="badge">
-      Currently Inside Library: <strong>{{ activeCount }}</strong>
+<div class="page-container">
+
+  <!-- Navigation Header -->
+  <header class="dashboard-header">
+
+    <div class="brand">
+      <div class="brand-logo">LIB</div>
+
+      <div class="brand-text">
+        <h2>LIBRARY PORTAL</h2>
+        <span>ATTENDANCE MANAGEMENT SYSTEM</span>
+      </div>
     </div>
 
-    <input
-      type="text"
-      [(ngModel)]="searchText"
-      placeholder="Search by Name, ID, or Section..."
-    />
-  </div>
+    <div class="nav-right">
 
-  <!-- Master Attendance Table -->
-  <table>
-    <thead>
-      <tr>
-        <th>Student ID</th>
-        <th>Full Name</th>
-        <th>Course & Section</th>
-        <th>Date</th>
-        <th>Time In</th>
-        <th>Time Out</th>
-        <th>Status</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let log of filteredLogs">
-        <td>{{ log.student_id }}</td>
-        <td>{{ log.name }}</td>
-        <td>{{ log.course }} - {{ log.section }}</td>
-        <td>{{ log.date }}</td>
-        <td>{{ log.time_in }}</td>
-        <td>{{ log.time_out }}</td>
-        <td>{{ log.status }}</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+      <div class="staff-account">
+        <div class="account-avatar">L</div>
+
+        <div class="account-details">
+          <strong>Library Staff</strong>
+          <span>Monitoring Dashboard</span>
+        </div>
+      </div>
+
+      <button class="logout-btn" (click)="logout()">
+        Logout
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <main class="container">
+
+    <!-- Welcome Banner -->
+    <section class="welcome-section">
+      <div>
+        <p class="welcome-label">LIBRARIAN PORTAL</p>
+
+        <h1>Attendance Monitoring</h1>
+
+        <p>
+          Monitor student library visits and manage attendance records.
+        </p>
+      </div>
+
+      <div class="welcome-decoration">LIBRARY</div>
+    </section>
+
+
+    <!-- Summary and Search -->
+    <section class="summary-section">
+
+      <div class="summary-card">
+        <div class="summary-icon">●</div>
+
+        <div>
+          <span class="summary-label">CURRENTLY INSIDE</span>
+          <h2>{{ activeCount }}</h2>
+          <p>Active visits on this page</p>
+        </div>
+      </div>
+
+      <div class="search-card">
+        <label for="studentSearch">Search Attendance Records</label>
+
+        <input
+          id="studentSearch"
+          type="text"
+          [(ngModel)]="searchText"
+          placeholder="Search by student name, ID, or section..."
+        />
+      </div>
+
+    </section>
+
+
+    <!-- Attendance Records -->
+    <section class="card history-card">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-label">STUDENT RECORDS</span>
+          <h2>Library Attendance Logs</h2>
+
+          <p class="history-description">
+            View and monitor recorded student library visits.
+          </p>
+        </div>
+
+        <span class="record-count">
+  Total Records: {{ totalRecords }}
+  | Loaded Records: {{ allLogs.length }}
+</span>
+      </div>
+
+
+      <!-- Attendance Table -->
+      <div class="table-container">
+
+        <table>
+          <thead>
+            <tr>
+              <th>Student ID</th>
+              <th>Full Name</th>
+              <th>Course & Section</th>
+              <th>Date</th>
+              <th>Time In</th>
+              <th>Time Out</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let log of filteredLogs">
+
+              <td>{{ log.student_id }}</td>
+
+              <td class="student-name">
+                {{ log.name }}
+              </td>
+
+              <td>{{ log.course }} - {{ log.section }}</td>
+
+              <td>{{ log.date }}</td>
+
+              <td>{{ log.time_in }}</td>
+
+              <td>{{ log.time_out || '—' }}</td>
+
+              <td>
+                <span
+                  class="table-status"
+                  [class.completed]="log.status === 'Completed'"
+                  [class.active]="log.status === 'Inside Library'">
+
+                  {{ log.status }}
+
+                </span>
+              </td>
+
+            </tr>
+
+            <tr *ngIf="filteredLogs.length === 0">
+              <td colspan="7" class="empty-message">
+                No attendance records found on this page.
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+
+      </div>
+
+
+      <!-- Pagination Controls -->
+      <div class="pagination-container">
+
+        <p>
+          Page {{ currentPage }} of {{ lastPage }}
+        </p>
+
+        <div class="pagination-buttons">
+
+          <button
+            class="page-btn"
+            (click)="previousPage()"
+            [disabled]="currentPage === 1">
+
+            Previous
+
+          </button>
+
+          <span class="page-number">
+            {{ currentPage }}
+          </span>
+
+          <button
+            class="page-btn"
+            (click)="nextPage()"
+            [disabled]="currentPage === lastPage">
+
+            Next
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+   <!-- =====================================
+       PAGE FOOTER
+       Displays the system name and copyright.
+  ====================================== -->
+
+  <footer class="dashboard-footer">
+
+    <p>SCHOOL LIBRARY ATTENDANCE MANAGEMENT SYSTEM</p>
+
+    <span>
+      © 2026 School Library. All Rights Reserved.
+    </span>
+
+    <small>
+      Librarian Portal | For authorized students and personnel only.
+    </small>
+
+  </footer>

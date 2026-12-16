@@ -8,22 +8,40 @@ class CorsMiddleware
 {
     public function handle($request, Closure $next)
     {
-        $headers = [
-            'Access-Control-Allow-Origin'      => '*',
-            'Access-Control-Allow-Methods'     => 'POST, GET, OPTIONS, PUT, DELETE',
-            'Access-Control-Allow-Credentials' => 'true',
-            'Access-Control-Max-Age'           => '86400',
-            'Access-Control-Allow-Headers'     => 'Content-Type, Authorization, X-Requested-With'
+
+    file_put_contents(
+    sys_get_temp_dir() . '/lumen-cors-hit.log',
+    'CORS HIT: ' . $request->method() . ' ' . $request->path() . PHP_EOL,
+    FILE_APPEND
+);
+        $origin = $request->headers->get('Origin');
+
+        $allowedOrigins = [
+            'http://localhost:4200',
         ];
 
         if ($request->isMethod('OPTIONS')) {
-            return response()->json('{"method":"OPTIONS"}', 200, $headers);
+            $response = response('', 204);
+        } else {
+            $response = $next($request);
         }
 
-        $response = $next($request);
-        foreach ($headers as $key => $value) {
-            $response->header($key, $value);
+        if ($origin && in_array($origin, $allowedOrigins, true)) {
+            $response->headers->set('Access-Control-Allow-Origin', $origin);
         }
+
+        $response->headers->set(
+            'Access-Control-Allow-Methods',
+            'GET, POST, PUT, PATCH, DELETE, OPTIONS'
+        );
+
+        $response->headers->set(
+            'Access-Control-Allow-Headers',
+            'Content-Type, Authorization, X-Requested-With, Accept, Origin'
+        );
+
+        $response->headers->set('Access-Control-Max-Age', '86400');
+        $response->headers->set('Vary', 'Origin');
 
         return $response;
     }
