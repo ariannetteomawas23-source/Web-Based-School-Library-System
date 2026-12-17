@@ -122,9 +122,9 @@
 
               <td>{{ log.course }} - {{ log.section }}</td>
 
-              <td>{{ log.date }}</td>
+              <td>{{ formatTime(log.time_in) }}</td>
 
-              <td>{{ log.time_in }}</td>
+              <td>{{ formatTime(log.time_out) }}</td>
 
               <td>{{ log.time_out || '—' }}</td>
 
