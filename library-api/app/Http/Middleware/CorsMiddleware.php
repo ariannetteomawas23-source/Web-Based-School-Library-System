@@ -27,19 +27,18 @@ class CorsMiddleware
         }
 
         if ($origin && in_array($origin, $allowedOrigins, true)) {
-            $response->headers->set('Access-Control-Allow-Origin', $origin);
+      //      $response->headers->set('Access-Control-Allow-Origin', $origin);
         }
 
-        $response->headers->set(
-            'Access-Control-Allow-Methods',
-            'GET, POST, PUT, PATCH, DELETE, OPTIONS'
-        );
+        // $response->headers->set(
+//     'Access-Control-Allow-Methods',
+//     'GET, POST, PUT, PATCH, DELETE, OPTIONS'
+// );
 
-        $response->headers->set(
-            'Access-Control-Allow-Headers',
-            'Content-Type, Authorization, X-Requested-With, Accept, Origin'
-        );
-
+// $response->headers->set(
+//     'Access-Control-Allow-Headers',
+//     'Content-Type, Authorization, X-Requested-With'
+// );
         $response->headers->set('Access-Control-Max-Age', '86400');
         $response->headers->set('Vary', 'Origin');
 
