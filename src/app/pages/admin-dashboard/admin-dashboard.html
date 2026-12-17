@@ -1,26 +1,31 @@
 
 <div class="admin-container">
 
-  <header class="admin-header">
-    <div class="header-left">
-      <div class="logo">SL</div>
-      <div>
-        <h2>School Library</h2>
-        <p>Administration Panel</p>
-      </div>
-    </div>
+ <header class="admin-header">
+  <div class="header-left">
+    <div class="logo">LIB</div>
 
-    <div class="header-right">
-      <div class="admin-info">
-        <strong>{{ admin.name }}</strong>
-        <span>Administrator</span>
-      </div>
-
-      <button class="logout-btn" (click)="logout()">
-        Logout
-      </button>
+    <div class="portal-title">
+      <h2>LIBRARY PORTAL</h2>
+      <p>ATTENDANCE MANAGEMENT SYSTEM</p>
     </div>
-  </header>
+  </div>
+
+  <div class="header-right">
+  <div class="admin-info">
+    <div class="admin-icon">A</div>
+
+    <div class="admin-details">
+      <strong>System Administrator</strong>
+      <span>Administrator</span>
+    </div>
+  </div>
+
+  <button class="logout-btn" (click)="logout()">
+    Logout
+  </button>
+</div>
+</header>
 
   <main>
     <section class="welcome-section">
