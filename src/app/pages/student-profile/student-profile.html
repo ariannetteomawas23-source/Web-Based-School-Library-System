@@ -129,9 +129,8 @@
 
             <tr *ngFor="let log of attendanceLogs">
               <td>{{ log.date }}</td>
-              <td>{{ log.time_in }}</td>
-              <td>{{ log.time_out || '—' }}</td>
-
+              <td>{{ formatTime(log.time_in) }}</td>
+              <td>{{ formatTime(log.time_out) }}</td>
               <td>
                 <span
                   class="table-status"
