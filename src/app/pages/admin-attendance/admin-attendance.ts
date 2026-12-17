@@ -131,4 +131,14 @@ export class AdminAttendance implements OnInit {
       }
     });
   }
+  formatTime(time: string | null | undefined): string {
+  if (!time) return '—';
+  const parts = time.split(':');
+  let hours = parseInt(parts[0], 10);
+  const minutes = parts[1] ?? '00';
+  const seconds = parts[2] ?? '00';
+  const ampm = hours >= 12 ? 'PM' : 'AM';
+  hours = hours % 12 || 12;
+  return `${hours}:${minutes}:${seconds} ${ampm}`;
+}
 }

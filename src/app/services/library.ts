@@ -118,10 +118,10 @@ export class LibraryService {
   constructor(private http: HttpClient) {}
 
 
-  // =====================================================
+
   // 3. LOCAL STORAGE AND USER SESSION
   // Stores and retrieves the currently logged-in user.
-  // =====================================================
+
 
   // Checks whether browser local storage is available
   private hasStorage(): boolean {
@@ -148,10 +148,10 @@ export class LibraryService {
   }
 
 
-  // =====================================================
+
   // 4. AUTHENTICATION METHODS
   // Handles login, authorization headers, and logout.
-  // =====================================================
+
 
   // Sends login credentials to Lumen and saves the returned user data
   login(id: string, password: string): Observable<UserAccount> {
@@ -190,10 +190,10 @@ export class LibraryService {
   }
 
 
-  // =====================================================
+
   // 5. ATTENDANCE METHODS
   // Retrieves attendance records and handles time-in/time-out.
-  // =====================================================
+
 
   // Retrieves attendance logs from the backend
   getLogs(): Observable<AttendanceLog[]> {
@@ -246,10 +246,10 @@ export class LibraryService {
   }
 
 
-  // =====================================================
+
   // 6. STUDENT MANAGEMENT METHODS
   // Retrieves student records and updates student information.
-  // =====================================================
+
 
   // Retrieves student records with pagination and optional filters
   getStudents(
@@ -305,10 +305,10 @@ export class LibraryService {
   }
 
 
-  // =====================================================
+
   // 7. STAFF MANAGEMENT METHODS
   // Handles librarian and admin account records.
-  // =====================================================
+
 
   // Retrieves all staff accounts
   getStaff(): Observable<Staff[]> {
@@ -356,10 +356,10 @@ export class LibraryService {
   }
 
 
-  // =====================================================
+
   // 8. STUDENT REGISTRATION METHODS
   // Handles new student account registration.
-  // =====================================================
+
 
   // Retrieves available year levels and sections for registration
   getRegistrationOptions(): Observable<StudentGroupsResponse> {
@@ -384,10 +384,10 @@ export class LibraryService {
   }
 
 
-  // =====================================================
+
   // 9. SECTION MANAGEMENT METHODS
   // Retrieves, adds, and updates library sections.
-  // =====================================================
+
 
   // Retrieves all sections
   getSections(): Observable<Section[]> {

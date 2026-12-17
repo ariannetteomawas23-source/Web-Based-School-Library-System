@@ -7,6 +7,7 @@ import {
   PaginatedLogs
 } from '../../services/library';
 
+// Component settings.
 @Component({
   selector: 'app-librarian-dashboard',
   standalone: false,
@@ -15,29 +16,35 @@ import {
 })
 export class LibrarianDashboard implements OnInit {
 
+  // Stores the search input.
   searchText = '';
 
+  // Stores attendance records.
   allLogs: AttendanceLog[] = [];
 
-  // Pagination properties
+  // Pagination properties.
   currentPage = 1;
   perPage = 10;
   lastPage = 1;
   totalRecords = 0;
 
+  // Injects the required services.
   constructor(
     private libraryService: LibraryService,
     private router: Router,
     private cdr: ChangeDetectorRef
   ) {}
 
+  // Runs when the dashboard loads.
   ngOnInit(): void {
     console.log('LIBRARIAN DASHBOARD INITIALIZED');
 
+    // Gets the logged-in user.
     const user = this.libraryService.getCurrentUser();
 
     console.log('SAVED USER SESSION:', user);
 
+    // Checks if the user is a librarian.
     if (!user || user.role !== 'librarian') {
       console.error('No valid librarian session found.');
       return;
@@ -46,21 +53,24 @@ export class LibrarianDashboard implements OnInit {
     this.loadLogs();
   }
 
-  // LOAD ATTENDANCE RECORDS
+  // Loads attendance records from the backend.
   loadLogs(): void {
 
     console.log('LOADING ATTENDANCE LOGS...');
     console.log('CURRENT PAGE:', this.currentPage);
 
+    // Requests records for the current page.
     this.libraryService.getPaginatedLogs(
       this.currentPage,
       this.perPage
     ).subscribe({
 
+      // Runs when records are received.
       next: (response: PaginatedLogs) => {
 
         console.log('ATTENDANCE RESPONSE:', response);
 
+        // Checks if the response contains valid data.
         if (!response || !Array.isArray(response.data)) {
           console.error('Invalid attendance response:', response);
 
@@ -71,17 +81,19 @@ export class LibrarianDashboard implements OnInit {
           return;
         }
 
+        // Updates the records and pagination details.
         this.allLogs = response.data;
-this.currentPage = response.current_page;
-this.lastPage = response.last_page;
-this.totalRecords = response.total;
+        this.currentPage = response.current_page;
+        this.lastPage = response.last_page;
+        this.totalRecords = response.total;
 
-console.log('RECORDS LOADED:', this.allLogs.length);
-console.log('TOTAL RECORDS:', this.totalRecords);
+        console.log('RECORDS LOADED:', this.allLogs.length);
+        console.log('TOTAL RECORDS:', this.totalRecords);
 
-this.cdr.markForCheck();
+        this.cdr.markForCheck();
       },
 
+      // Handles errors when loading records.
       error: (error) => {
         console.error('FAILED TO LOAD ATTENDANCE LOGS:', error);
 
@@ -94,7 +106,7 @@ this.cdr.markForCheck();
     });
   }
 
-  // SEARCH RECORDS ON CURRENT PAGE
+  // Searches records on the current page.
   get filteredLogs(): AttendanceLog[] {
     const query = this.searchText.toLowerCase().trim();
 
@@ -105,14 +117,14 @@ this.cdr.markForCheck();
     );
   }
 
-  // COUNT STUDENTS CURRENTLY INSIDE
+  // Counts students currently inside the library on this page.
   get activeCount(): number {
     return this.allLogs.filter(
       log => log.status === 'Inside Library'
     ).length;
   }
 
-  // PREVIOUS PAGE
+  // Goes to the previous page.
   previousPage(): void {
     if (this.currentPage > 1) {
       this.currentPage--;
@@ -120,7 +132,7 @@ this.cdr.markForCheck();
     }
   }
 
-  // NEXT PAGE
+  // Goes to the next page.
   nextPage(): void {
     if (this.currentPage < this.lastPage) {
       this.currentPage++;
@@ -128,12 +140,25 @@ this.cdr.markForCheck();
     }
   }
 
-  // LOGOUT
+  formatTime(time: string | null | undefined): string {
+  if (!time) return '—';
+  const parts = time.split(':');
+  let hours = parseInt(parts[0], 10);
+  const minutes = parts[1] ?? '00';
+  const seconds = parts[2] ?? '00';
+  const ampm = hours >= 12 ? 'PM' : 'AM';
+  hours = hours % 12 || 12;
+  return `${hours}:${minutes}:${seconds} ${ampm}`;
+}
+
+  // Logs out the librarian.
   logout(): void {
     this.libraryService.logout().subscribe({
       next: () => {
         this.router.navigate(['/login']);
       },
+
+      // Clears local user data if logout fails.
       error: (error) => {
         console.error('Logout failed:', error);
 
